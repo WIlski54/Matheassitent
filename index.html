@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mathe – Starte clever! (Klasse 5)</title>
+  <meta name="description" content="Punkt-vor-Strich, Klammern, Teilbarkeit und Runden – kurz erklärt, mit Schritt-für-Schritt-Beispielen. Danach geht’s mit einem Klick zu den Aufgaben.">
+  <style>
+    :root{
+      --bg:#f6f9ff; --card:#ffffff; --ink:#1f2a44; --muted:#5d6b8a; --accent:#4f8df5;
+      --shadow:0 12px 30px rgba(31,42,68,.12); --radius:22px; --good:#0a7c4a; --warn:#c25700;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, #e8f1ff 0%, transparent 60%),
+        radial-gradient(1200px 600px at 120% 10%, #e6fff6 0%, transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+    .wrap{max-width:960px;margin:0 auto;padding:24px}
+    header{text-align:center;padding:24px 0 8px}
+    .title{font-size:clamp(28px,4.5vw,44px);margin:0 0 6px;letter-spacing:.5px}
+    .subtitle{margin:0;color:var(--muted);font-size:clamp(14px,2.2vw,18px)}
+    .stack{display:flex;flex-direction:column;gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden}
+    .card h2{margin:0 0 8px;font-size:clamp(20px,3vw,26px)}
+    .card p{margin:6px 0}
+    .hint{color:var(--muted);font-size:.95rem}
+
+    .img-slot{width:100%;border-radius:18px;overflow:hidden;margin-top:10px}
+    .img-slot img{width:100%;height:auto;display:block}
+
+    .rule{margin:14px 0 0;border-left:5px solid var(--accent);padding:10px 12px 10px 14px;border-radius:10px;background:linear-gradient(to right,#f2f7ff,#ffffff)}
+    .ex{margin-top:10px;background:#f9fbff;border:1px dashed #d9e3ff;border-radius:14px;padding:12px 14px;font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+    .tutor{margin-top:10px;background:linear-gradient(180deg,#eafff7,#ffffff);border:1px solid #c8f0e2;border-radius:14px;padding:12px}
+
+    .steps{margin:10px 0 0 0;padding-left:20px}
+    .steps li{margin:6px 0}
+
+    .tip{margin-top:10px;background:#fff8ed;border:1px solid #ffd5a8;border-radius:12px;padding:10px 12px}
+    .tip strong{color:var(--warn)}
+
+    .okay{margin-top:10px;background:#eefcf4;border:1px solid #ccebdc;border-radius:12px;padding:10px 12px}
+    .okay strong{color:var(--good)}
+
+    details{margin-top:10px;background:#fbfcff;border:1px solid #e6ecff;border-radius:10px;padding:8px 10px}
+    details summary{cursor:pointer;font-weight:700}
+
+    .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 18px;border-radius:14px;background:linear-gradient(180deg,var(--accent),#366fe9);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 24px rgba(79,141,245,.35);transform:translateY(0);transition:transform .15s ease, box-shadow .15s ease}
+    .go:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(79,141,245,.45)}
+    .go small{opacity:.9;font-weight:600}
+
+    .kicker{font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#7083a7;font-size:.78rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Willkommen</p>
+      <h1 class="title">Mathe – Starte clever in die Übungen!</h1>
+      <p class="subtitle">Hier lernst du wichtige Regeln – mit Beispielen, Schritt für Schritt. Danach geht’s weiter zu den Aufgaben.</p>
+    </header>
+
+    <main class="stack">
+      <!-- Intro -->
+      <section class="card" aria-labelledby="intro-title">
+        <h2 id="intro-title">Was dich erwartet</h2>
+        <p class="hint">Kurze Erklärungen, klare Beispiele – genau das, was du für die Übungen brauchst.</p>
+        <div class="tutor" role="note">
+          <strong>👩‍🏫 Dein persönlicher Lernassistent</strong><br>
+          Auf der Aufgabenseite wartet ein <em>Tutor</em> auf dich. Er beantwortet deine Fragen,
+          erklärt jeden Schritt und übt in deinem Tempo mit dir. Trau dich zu fragen!
+        </div>
+      </section>
+
+      <!-- NEU: Regel 0 Klammern -->
+      <section class="card" aria-labelledby="klammern-title">
+        <h2 id="klammern-title">Regel 0: <span aria-hidden="true">🧠</span> Klammern zuerst!</h2>
+        <p>Klammern sind wie kleine Päckchen. <strong>Erst öffnest du das Päckchen</strong> (also rechnest du <em>in der Klammer</em>),
+          dann machst du draußen weiter. Gibt es mehrere Klammern, rechne <strong>von innen nach außen</strong>.</p>
+        <div class="rule"><strong>Merksatz:</strong> <em>„Erst in der Klammer, dann Punkt vor Strich, und bei gleichen Zeichen von links nach rechts.“</em></div>
+        <div class="ex" aria-label="Beispielrechnung mit Klammern">
+          Beispiel: 4 + (5 − 2) × 3
+          <ol class="steps">
+            <li>In der Klammer: 5 − 2 = 3 → 4 + <strong>3</strong> × 3</li>
+            <li>Punktrechnung vor Strichrechnung: 3 × 3 = 9 → 4 + <strong>9</strong></li>
+            <li>Strichrechnung: 4 + 9 = <strong>13</strong></li>
+          </ol>
+        </div>
+        <details>
+          <summary>Noch ein kurzes Beispiel</summary>
+          <div class="ex">
+            (8 + 4) ÷ 2
+            <ol class="steps">
+              <li>Klammer zuerst: 8 + 4 = 12 → <strong>12</strong> ÷ 2</li>
+              <li>Teilen: 12 ÷ 2 = <strong>6</strong></li>
+            </ol>
+          </div>
+        </details>
+        <div class="tip"><strong>Achtung:</strong> Ohne Klammern gilt <em>Punkt vor Strich</em>. Bei mehreren Mal/Teil- oder Plus/Minus-Aufgaben rechnest du <strong>von links nach rechts</strong>.</div>
+      </section>
+
+      <!-- Regel 1 Punkt vor Strich -->
+      <section class="card" aria-labelledby="pvs-title">
+        <h2 id="pvs-title">Regel 1: Punkt&nbsp;vor&nbsp;Strich</h2>
+        <div class="img-slot">
+          <img src="punkt.png" alt="Punkt-vor-Strich, Tafel mit Rechenbeispielen">
+        </div>
+        <p>Erst <strong>Mal</strong> und <strong>Geteilt</strong> (Punktrechnung), danach <strong>Plus</strong> und <strong>Minus</strong> (Strichrechnung). Klammern kommen immer zuerst (siehe Regel 0).</p>
+        <div class="rule"><strong>Merksatz:</strong> „Punkt rechnet zuerst, Strich kommt danach.“</div>
+        <div class="ex" aria-label="Schritt-für-Schritt Beispiel zu Punkt vor Strich">
+          Beispiel: 20 − 4 × 3 + 2
+          <ol class="steps">
+            <li>Punktrechnung zuerst: 4 × 3 = 12 → 20 − <strong>12</strong> + 2</li>
+            <li>Jetzt nur Strichrechnung, von links nach rechts: 20 − 12 = 8 → <strong>8</strong> + 2</li>
+            <li>Weiter: 8 + 2 = <strong>10</strong></li>
+          </ol>
+        </div>
+        <details>
+          <summary>Probier selbst</summary>
+          <div class="ex">
+            Aufgabe: 7 + 3 × 6
+            <details>
+              <summary>Lösung anzeigen</summary>
+              <ol class="steps">
+                <li>3 × 6 = 18 → 7 + <strong>18</strong></li>
+                <li>7 + 18 = <strong>25</strong></li>
+              </ol>
+            </details>
+          </div>
+        </details>
+      </section>
+
+      <!-- Regel 2 Teilbarkeit -->
+      <section class="card" aria-labelledby="teilbarkeit-title">
+        <h2 id="teilbarkeit-title">Regel 2: Teilbarkeit</h2>
+        <div class="img-slot">
+          <img src="teilbarkeit.png" alt="Teilbarkeit: Zahlen wirken wie Puzzleteile">
+        </div>
+        <p>So erkennst du schnell, ob eine Zahl ohne Rest teilbar ist:</p>
+        <ul>
+          <li><strong>Durch 2</strong>: letzte Ziffer 0, 2, 4, 6 oder 8. <span class="hint">z. B. 240 ✔</span></li>
+          <li><strong>Durch 5</strong>: letzte Ziffer 0 oder 5. <span class="hint">240 ✔</span></li>
+          <li><strong>Durch 10</strong>: letzte Ziffer 0. <span class="hint">240 ✔</span></li>
+        </ul>
+        <details>
+          <summary>Extra: durch 3</summary>
+          <p>Quersumme (Summe der Ziffern) ist durch 3 teilbar. Beispiel: 240 → 2+4+0=6 → 6 ist durch 3 teilbar → 240 ✔</p>
+        </details>
+        <div class="ex" aria-label="Schritt-für-Schritt Beispiel zur Teilbarkeit">
+          Beispiel: Ist 2 460 durch 2, 3, 5 und 10 teilbar?
+          <ol class="steps">
+            <li>Letzte Ziffer 0 → <strong>durch 2 ✔</strong></li>
+            <li>Letzte Ziffer 0 oder 5? Ja, 0 → <strong>durch 5 ✔</strong></li>
+            <li>Letzte Ziffer 0? Ja → <strong>durch 10 ✔</strong></li>
+            <li>Quersumme 2+4+6+0=12 → 12 ist durch 3 teilbar → <strong>durch 3 ✔</strong></li>
+          </ol>
+        </div>
+        <div class="tip"><strong>Achtung:</strong> Eine Zahl kann durch mehrere Zahlen teilbar sein. 2 460 ist z. B. durch 2, 3, 5 und 10 teilbar.</div>
+      </section>
+
+      <!-- Regel 3 Runden -->
+      <section class="card" aria-labelledby="runden-title">
+        <h2 id="runden-title">Regel 3: Runden</h2>
+        <div class="img-slot">
+          <img src="runden.png" alt="Runden: Lupe betrachtet eine Zahlenskala">
+        </div>
+        <p>Runde auf die gefragte Stelle. <strong>Schau auf die Ziffer rechts daneben</strong> (den „Nachbarn“):</p>
+        <div class="rule"><strong>Merksatz:</strong> 5–9 → aufrunden, 0–4 → abrunden.</div>
+        <div class="ex" aria-label="Schritt-für-Schritt Beispiel zum Runden auf Hunderter">
+          Beispiel A: 871 auf <em>Hunderter</em> runden
+          <ol class="steps">
+            <li>Gefragte Stelle: Hunderter = <strong>8</strong> (bei 871)</li>
+            <li>Nachbar rechts: <strong>7</strong> → liegt bei 5–9 → aufrunden</li>
+            <li>Ergebnis: <strong>900</strong></li>
+          </ol>
+        </div>
+        <div class="ex" aria-label="Schritt-für-Schritt Beispiel zum Runden auf Zehner">
+          Beispiel B: 432 auf <em>Zehner</em> runden
+          <ol class="steps">
+            <li>Gefragte Stelle: Zehner = <strong>3</strong></li>
+            <li>Nachbar rechts: <strong>2</strong> → liegt bei 0–4 → abrunden</li>
+            <li>Ergebnis: <strong>430</strong></li>
+          </ol>
+        </div>
+        <details>
+          <summary>Probier selbst</summary>
+          <div class="ex">
+            Aufgabe: Runde 68 auf Zehner.
+            <details>
+              <summary>Lösung anzeigen</summary>
+              <ol class="steps">
+                <li>Zehnerstelle: 6, Nachbar rechts: 8 → 5–9 → aufrunden</li>
+                <li>Ergebnis: <strong>70</strong></li>
+              </ol>
+            </details>
+          </div>
+        </details>
+      </section>
+
+      <!-- Abschluss -->
+      <section class="card" aria-labelledby="go-title">
+        <h2 id="go-title">Bereit? Dann los! 💪</h2>
+        <p>Wenn dir etwas unklar ist: Auf der nächsten Seite hilft dir der Tutor sofort weiter.</p>
+        <a class="go" href="https://wk1973.pythonanywhere.com/static/mathe-klasse-5.html" target="_blank" rel="noopener">
+          🚀 Starte die Aufgaben <small>(mit Tutor)</small>
+        </a>
+        <div class="okay"><strong>Tipp:</strong> Hänge dir die <em>Merksätze</em> als kleinen Spickzettel über den Schreibtisch.</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Sanfte Atmung für den Call-to-Action-Button
+    (function(){
+      const btns = document.querySelectorAll('.go');
+      let t = 0; function tick(){ t += 0.02; btns.forEach(b=>{ const dy = Math.sin(t) * 1.2; b.style.transform = `translateY(${dy.toFixed(2)}px)`; }); requestAnimationFrame(tick); }
+      tick();
+    })();
+  </script>
+</body>
+</html>
